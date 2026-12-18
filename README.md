@@ -85,7 +85,7 @@ Pull Requests sind herzlich willkommen!
 
 ---
 
-## Rechtliches
+## Rechtliches oder so
 
 DnD 5e Charakter-Creator ist ein **inoffizieller Fan-Inhalt** im Rahmen der Richtlinie für Fan-Inhalte von Wizards of the Coast.  
 Nicht von Wizards gefördert oder gesponsert. Bestandteile des enthaltenen Materials sind Eigentum von Wizards of the Coast. ©Wizards of the Coast LLC.
