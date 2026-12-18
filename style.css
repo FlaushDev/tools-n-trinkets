@@ -1,0 +1,1356 @@
+/* -------------------------------------------
+   1. Geteilte Farben für alle Elemente
+   ------------------------------------------- */
+:root {
+    /* Farben */
+    --bg-teal: #1a3e47;
+    --bg-darker: #0f2529;
+    --bg-dark: #e3bf9c;
+    --bg-light: #e8dfd6;
+    --text-dark: #2c3e3f;
+    --text-light: #5a6d6e;
+    --accent-teal: #1a3e47;
+    --border-orange: #5f2f1b;
+    --accent-orange: #d4734a;
+    --border-light: #d4c9bb;
+    --paper-bg: #f5f0e8;
+    --border-dark: #88827a;
+    --danger: #c24641;
+    --danger-dark: #70140f;
+    --success: #1ba101;
+    --success-dark: #147101;
+
+    /* Abstände */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: clamp(1.15rem, 1vw + 0.9rem, 1.5rem);
+    --space-5: clamp(1.4rem, 2vw + 1rem, 2rem);
+    --space-6: clamp(1.8rem, 3vw + 1.2rem, 3rem);
+
+    /* Ecken-Radien — einheitlich statt überall eigene Werte */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-pill: 999px;
+
+    /* Schatten — von dezent bis deutlich */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    /* Übergänge & Schriften */
+    --transition: 0.2s ease;
+    --font-ui: 'Poppins', Arial, Helvetica, sans-serif;
+    --font-display: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* -------------------------------------------
+   2. Grundlagen
+   ------------------------------------------- */
+/* Fluide Wurzel-Schriftgröße, 15px–18px */
+html {
+    font-size: clamp(15px, 0.6vw + 13.5px, 18px);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overscroll-behavior-x: none;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-family: var(--font-ui);
+}
+
+/* Sichtbarer Fokus-Rahmen für Tastatur-Nutzer:innen */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent-orange);
+    outline-offset: 2px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* -------------------------------------------
+   3. Überschriften & Fließtext
+   ------------------------------------------- */
+h1 {
+    color: var(--accent-teal);
+    font-size: clamp(2.2rem, 4vw + 1rem, 3.5rem);
+    font-weight: 700;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-display);
+    position: relative;
+}
+
+h2 {
+    font-weight: bold;
+    color: var(--accent-teal);
+    font-size: clamp(1.5rem, 1.5vw + 1.1rem, 2rem);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--border-light);
+    font-family: var(--font-display);
+}
+
+h3 {
+    font-family: var(--font-display);
+    color: var(--accent-teal);
+}
+
+.subheader,
+.introduction-text {
+    color: var(--text-light);
+    font-size: clamp(1.05rem, 0.4vw + 0.95rem, 1.3rem);
+    font-style: italic;
+    max-width: min(900px, 90vw);
+    margin: 0 auto;
+}
+
+.introduction-text {
+    text-align: justify;
+    align-self: center;
+}
+
+.subheader a,
+.introduction-text a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-orange);
+}
+
+.small-subheader {
+    font-size: 1rem;
+    margin: 0 0 10px 0;
+}
+
+.large-subheader {
+    font-size: 1.3rem;
+}
+
+.larger-subheader {
+    font-size: clamp(1.4rem, 1vw + 1.15rem, 1.8rem);
+    font-family: var(--font-display);
+    color: var(--accent-teal);
+}
+
+#E-mail {
+    color: var(--accent-orange);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* -------------------------------------------
+   4. Hero-Bereiche
+   ------------------------------------------- */
+.hero {
+    background: linear-gradient(rgba(245, 240, 232, 0.88), rgba(221, 213, 199, 0.88)), url('ritter.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+    border-bottom: 3px solid var(--border-light);
+    position: relative;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.03"><path d="M20,50 L80,50 M50,20 L50,80" stroke="%23000" stroke-width="0.5"/></svg>');
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+.parallax-hero {
+    padding: var(--space-6) var(--space-5);
+    text-align: center;
+    border-bottom: 3px solid var(--border-light);
+    background: radial-gradient(circle at 30% 20%, #24545f 0%, var(--bg-teal) 45%, var(--bg-darker) 100%);
+    height: clamp(320px, 55vh, 560px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    position: relative;
+    overflow: hidden;
+}
+
+.parallax-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M20,50 L80,50 M50,20 L50,80" stroke="%23fff" stroke-width="0.5"/></svg>');
+    background-size: 60px 60px;
+    pointer-events: none;
+}
+
+.parallax-hero-text {
+    height: auto;
+    padding: var(--space-3) var(--space-5);
+    color: white;
+    background: rgba(15, 37, 41, 0.35);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-md);
+    width: auto;
+    font-size: clamp(1.6rem, 3vw + 1rem, 2.5rem);
+    position: relative;
+}
+
+/* -------------------------------------------
+   5. Navigation (Kopfzeile)
+   ------------------------------------------- */
+.nav-header {
+    background-color: var(--accent-teal);
+    padding: var(--space-3) 0;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    height: clamp(70px, 9vh, 90px);
+}
+
+.nav-container {
+    max-width: 1400px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--space-5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: var(--paper-bg);
+    text-decoration: none;
+    margin-left: var(--space-5);
+    font-size: 1.2rem;
+    transition: color var(--transition);
+}
+
+nav a:hover {
+    color: var(--accent-orange);
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    overflow: hidden;
+    height: 60px;
+}
+
+.logo-banner {
+    background: var(--paper-bg);
+    padding: var(--space-2) var(--space-4);
+    position: relative;
+    transform: rotate(-2deg);
+    box-shadow: var(--shadow-sm);
+}
+
+.logo-banner::before,
+.logo-banner::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-teal);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo-banner::before {
+    left: 5px;
+}
+
+.logo-banner::after {
+    right: 5px;
+}
+
+.logo-text {
+    font-size: clamp(1.4rem, 2vw + 0.8rem, 1.8rem);
+    font-weight: bold;
+    color: var(--accent-teal);
+    font-family: 'Brush Script MT', cursive;
+}
+
+/* -------------------------------------------
+   6. Footer
+   ------------------------------------------- */
+footer {
+    padding: var(--space-5) 0;
+    text-align: center;
+    color: var(--text-light);
+    border-top: 2px solid var(--border-light);
+    background: linear-gradient(135deg, var(--paper-bg) 0%, #ddd5c7 100%);
+    width: auto;
+}
+
+/* -------------------------------------------
+   7. Layout-Container
+   ------------------------------------------- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-6) var(--space-5);
+}
+
+/* Karten-artige Bausteine: gemeinsame Basis */
+.form-section,
+.info-box,
+.stat-card {
+    background: white;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+}
+
+.form-section {
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    margin-bottom: var(--space-5);
+    box-shadow: var(--shadow-md);
+}
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.info-box {
+    padding: var(--space-4);
+    margin: var(--space-5) 0;
+    border-left-width: 4px;
+    border-left-color: var(--accent-teal);
+}
+
+.info-box h3 {
+    margin-bottom: var(--space-3);
+    font-size: 1.5rem;
+}
+
+.info-box ul {
+    margin-left: var(--space-4);
+    color: var(--text-dark);
+}
+
+.info-box li {
+    margin-bottom: var(--space-2);
+}
+
+/* -------------------------------------------
+   8. Buttons
+   ------------------------------------------- */
+button {
+    font-family: var(--font-ui);
+}
+
+/* Gemeinsame Basis für alle "großen" Aktions-Buttons der Seite */
+.reset-button,
+.wuerfel-button,
+.random-button,
+.print-button {
+    font-size: 1.2rem;
+    border-style: solid;
+    border-width: 2px;
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    height: clamp(3.25rem, 6vh, 4.75rem);
+    width: fit-content;
+    margin-left: var(--space-4);
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+    font-family: var(--font-ui);
+}
+
+.wuerfel-button {
+    width: clamp(120px, 15vw, 170px);
+}
+
+.reset-button,
+.wuerfel-button,
+.random-button {
+    background-color: var(--bg-light);
+    border-color: var(--border-light);
+}
+
+.reset-button {
+    background: var(--danger);
+    color: #f9f7f4;
+    border-color: var(--danger-dark);
+}
+
+.reset-button:hover {
+    background: var(--danger-dark);
+    border-color: #3b0502;
+}
+
+.wuerfel-button:hover,
+.random-button:hover {
+    border-color: var(--border-dark);
+    background-color: var(--border-light);
+}
+
+.print-button {
+    color: var(--paper-bg);
+    background-color: var(--accent-teal);
+    border-color: var(--border-light);
+}
+
+.print-button:hover {
+    border-color: var(--border-orange);
+    background-color: var(--accent-orange);
+}
+
+/* Geteilter Button (z. B. "PDF drucken" mit Pfeil daneben) */
+.split-button {
+    position: relative;
+    display: inline-flex;
+}
+
+.main-btn {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.print-button-left {
+    margin-left: 0;
+    border-right: none;
+}
+
+.print-button-right {
+    margin-left: 0;
+    border-left: 1px solid rgba(245, 240, 232, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Eigene, Bootstrap-kollisionsfreie Klassennamen für das PDF-Dropdown */
+.pdf-dropdown-toggle {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    width: clamp(2.2rem, 4vw, 2.6rem);
+    font-size: 0.8rem;
+}
+
+.pdf-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 160px;
+    background: white;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+    display: none;
+    z-index: 1000;
+    overflow: visible;
+}
+
+.pdf-dropdown-menu a {
+    display: block;
+    padding: var(--space-3);
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: var(--font-ui);
+}
+
+.pdf-dropdown-menu a:hover {
+    background: var(--bg-light);
+}
+
+.pdf-dropdown-menu.show,
+.dropdown-content.show-dropdown {
+    display: block;
+}
+
+/* Dropdown-Struktur des 2024-Erstellers (.dropdown-content) */
+.dropdown-content {
+    display: none;
+    position: relative;
+    min-width: 220px;
+    background: white;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    margin-top: var(--space-2);
+    overflow: hidden;
+}
+
+.dropdown-content-button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-3);
+    border: none;
+    background: white;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.dropdown-content-button:hover {
+    background: var(--bg-light);
+}
+
+/* Homepage-Kacheln (Regelwerk, Zauberkarten, Würfel, …) */
+.button {
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 22 / 15;
+    height: auto;
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow var(--transition);
+    font-family: var(--font-ui);
+    box-shadow: var(--shadow-sm);
+}
+
+.button:hover {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-teal);
+}
+
+.img-button {
+    background-size: cover;
+    background-color: var(--bg-light);
+}
+
+.button-container {
+    margin: clamp(1.5rem, 5vw, 3.2rem);
+    padding: var(--space-4);
+    text-align: center;
+    background-color: var(--bg-light);
+    align-content: center;
+    justify-content: center;
+}
+
+/* auto-fit lässt die Kacheln selbst entscheiden, wie viele pro Zeile passen */
+.button-container-flex {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+}
+
+.max-size {
+    max-width: min(500px, 90vw);
+    margin-bottom: var(--space-3);
+}
+
+/* -------------------------------------------
+   9. Formulare (Selects, Inputs, Checkboxen)
+   ------------------------------------------- */
+select,
+.select,
+.spinner-control {
+    width: 100%;
+    background: white;
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    font-family: var(--font-ui);
+}
+
+.spinner-control {
+    width: clamp(5.5rem, 10vw, 6.5rem);
+    display: block;
+    color: var(--accent-teal);
+    margin-bottom: var(--space-2);
+    font-size: 1.1rem;
+}
+
+select:hover,
+select:focus,
+.spinner-control:hover,
+.spinner-control:focus {
+    border-color: var(--accent-teal);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 62, 71, 0.1);
+}
+
+label {
+    color: var(--accent-teal);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    margin-top: var(--space-2);
+    font-size: 1.1rem;
+}
+
+.label-select {
+    display: block;
+}
+
+.label-button {
+    display: inline-block;
+    text-align: center;
+    margin-top: var(--space-2);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+input[type="checkbox"] {
+    appearance: none;
+    width: clamp(1.1rem, 1.5vw + 0.85rem, 1.3rem);
+    height: clamp(1.1rem, 1.5vw + 0.85rem, 1.3rem);
+    border: 2px solid var(--accent-teal);
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: var(--space-2);
+    vertical-align: middle;
+    position: relative;
+    transition: background-color var(--transition);
+    background: white;
+}
+
+input[type="checkbox"]:checked {
+    background: var(--accent-teal);
+    border-color: var(--accent-teal);
+}
+
+input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* -------------------------------------------
+   10. Statistik-Karten (Geübtenbonus, Trefferwürfel, …)
+   ------------------------------------------- */
+.stats-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-5) 0;
+}
+
+.stat-card {
+    padding: var(--space-4);
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-teal);
+}
+
+.stat-label {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    color: var(--accent-teal);
+    font-size: clamp(1.7rem, 1.5vw + 1.3rem, 2.2rem);
+    font-weight: bold;
+    font-family: var(--font-mono);
+}
+
+.points-display {
+    display: inline-block;
+    background: #f9f7f4;
+    border: 2px solid var(--border-light);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    margin: var(--space-3) 0;
+    font-size: 1.2rem;
+}
+
+.points-display strong {
+    color: var(--accent-teal);
+    font-size: 1.5rem;
+    font-family: var(--font-mono);
+}
+
+/* -------------------------------------------
+   11. Attribut-Tabelle
+   ------------------------------------------- */
+.attribute-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: var(--space-3);
+    background: white;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 2px solid var(--border-light);
+    overflow-x: auto;
+    display: block;
+    overscroll-behavior: none;
+}
+
+.attribute-table thead {
+    background: var(--accent-teal);
+}
+
+.attribute-table th {
+    color: white;
+    padding: var(--space-3);
+    text-align: left;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+.attribute-table td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border-light);
+    background: white;
+    white-space: nowrap;
+}
+
+.attribute-table tbody tr:hover {
+    background: #f9f7f4;
+}
+
+.attr-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+/* Plus/Minus-Knöpfe teilen sich Form & Größe, nur die Farbe (rot/grün)
+   unterscheidet sich. */
+.attr-btn-minus,
+.attr-btn-plus {
+    width: clamp(1.75rem, 2vw + 1.25rem, 2.1rem);
+    height: clamp(1.75rem, 2vw + 1.25rem, 2.1rem);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid;
+    font-weight: bold;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.attr-btn-minus {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.attr-btn-minus:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger-dark);
+}
+
+.attr-btn-plus {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.attr-btn-plus:hover {
+    background: var(--success);
+    color: white;
+    border-color: var(--success-dark);
+}
+
+.attr-btn:hover {
+    transform: scale(1.1);
+}
+
+.attr-value {
+    min-width: 30px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+    font-family: var(--font-mono);
+}
+
+.total-score {
+    color: var(--accent-teal);
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: var(--font-mono);
+}
+
+.mod-badge {
+    color: var(--accent-teal);
+    background-color: var(--paper-bg);
+    font-size: 1.3rem;
+    font-weight: bold;
+    font-family: var(--font-mono);
+    border: 2px solid var(--border-light);
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--radius-pill);
+    text-align: center;
+}
+
+/* -------------------------------------------
+   12. Rettungswürfe & Fertigkeiten
+   ------------------------------------------- */
+.skills-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-5);
+}
+
+.skills-list,
+.saves-list {
+    list-style: none;
+}
+
+.skills-list li,
+.saves-list li {
+    padding: var(--space-3);
+    margin-bottom: var(--space-2);
+    background: #f9f7f4;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--accent-teal);
+    transition: background-color var(--transition);
+}
+
+.skills-list li:hover {
+    background: #f0ece5;
+}
+
+/* -------------------------------------------
+   13. Würfel-Seite
+   ------------------------------------------- */
+.wuerfel-output {
+    background-color: var(--bg-light);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    height: clamp(150px, 25vh, 260px);
+    width: 100%;
+    padding: var(--space-3);
+    font-size: clamp(1.15rem, 1.5vw + 0.9rem, 1.6rem);
+    font-family: var(--font-mono);
+    transition: border-color var(--transition);
+}
+
+.wuerfel-output:focus,
+.wuerfel-output:hover {
+    border-color: var(--accent-teal);
+}
+
+/* -------------------------------------------
+   14. Responsive Anpassungen
+   ------------------------------------------- */
+@media (max-width: 768px) {
+
+    .stats-display,
+    .skills-section {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-container {
+        flex-direction: column;
+        gap: var(--space-3);
+        height: auto;
+        padding: var(--space-2) var(--space-5);
+    }
+
+    .nav-header {
+        height: auto;
+    }
+
+    nav a {
+        margin: 0 var(--space-3);
+    }
+}
+
+@media (max-width: 680px) {
+    .reset-button {
+        margin-left: 0;
+        margin-bottom: var(--space-2);
+    }
+
+    .print-button {
+        margin-top: var(--space-2);
+        margin-left: 0;
+    }
+
+    #randomAttribute {
+        margin-left: 0;
+    }
+}
+
+/* ==========================================================================
+   Zauberkarten-Generator (zauber.html)
+   ========================================================================== */
+
+@page {
+    size: A4;
+    margin: 8mm;
+}
+
+body.zauber-page {
+    font-family: var(--font-ui);
+    background: #ccc;
+}
+
+.toolbar {
+    position: sticky;
+    top: 0;
+    background: var(--paper-bg);
+    color: var(--text-dark);
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 3px solid var(--border-light);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background: white;
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-ui);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.dropdown-btn:hover {
+    border-color: var(--accent-teal);
+}
+
+.dropdown.open .dropdown-btn {
+    background: var(--accent-teal);
+    color: var(--paper-bg);
+    border-color: var(--accent-teal);
+}
+
+.dropdown-btn .arrow {
+    font-size: 10px;
+    transition: transform 0.15s ease;
+}
+
+.dropdown.open .dropdown-btn .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    background: white;
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--space-2);
+    min-width: 200px;
+    box-shadow: var(--shadow-md);
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dropdown.open .dropdown-panel {
+    display: flex;
+}
+
+.dropdown-panel label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 5px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    color: var(--text-dark);
+    font-weight: normal;
+    font-size: 1rem;
+}
+
+.dropdown-panel label:hover {
+    background: var(--bg-light);
+}
+
+.dropdown-panel input[type=checkbox] {
+    cursor: pointer;
+}
+
+.dropdown-panel .panel-actions {
+    display: flex;
+    gap: var(--space-2);
+    border-top: 1px solid var(--border-light);
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+}
+
+.dropdown-panel .panel-actions button {
+    flex: 1;
+    background: white;
+    color: var(--text-dark);
+    border: 2px solid var(--border-light);
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.dropdown-panel .panel-actions button:hover {
+    background: var(--accent-teal);
+    color: var(--paper-bg);
+    border-color: var(--accent-teal);
+}
+
+.actions {
+    margin-left: auto;
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+}
+
+.toolbar button.print-btn {
+    background: var(--accent-teal);
+    color: var(--paper-bg);
+    border: 2px solid var(--border-light);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-ui);
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.toolbar button.print-btn:hover {
+    border-color: var(--border-orange);
+    background: var(--accent-orange);
+}
+
+.count {
+    color: var(--text-light);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Druckbare Zauberkarten: bewusst schlicht schwarz/weiß, damit sie
+   gut lesbar bleiben, wenn man sie ausdruckt und ausschneidet. */
+.page {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    max-width: fit-content;
+    max-height: fit-content;
+    margin: 6mm auto;
+    background: white;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    padding: 0;
+}
+
+.card {
+    border: 1.3pt solid #000;
+    /*border-radius: 3mm;*/
+    padding: 2.2mm 2.6mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    position: relative;
+    width: 61mm;
+    height: 87mm;
+}
+
+.card-topright {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    z-index: 100;
+}
+
+.source-tag {
+    font-size: 5.5pt;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: #000;
+    background: #fff;
+    border: 0.8pt solid #000;
+    border-radius: 2mm;
+    padding: 0.5mm 1.4mm;
+    white-space: nowrap;
+}
+
+.card-tools {
+    display: flex;
+    gap: 4px;
+}
+
+.card-tool-btn {
+    cursor: pointer;
+    font-size: 10px;
+    border: 1px solid #000;
+    background: #fff;
+    padding: 2px 4px;
+}
+
+.card-tool-btn-danger {
+    border-color: #c00;
+    color: #c00;
+}
+
+.card-head {
+    border-bottom: 1pt solid #000;
+    padding-bottom: 0.8mm;
+    padding-right: 9mm;
+    margin-bottom: 0.8mm;
+}
+
+.spell-name {
+    font-weight: 700;
+    font-size: 9.5pt;
+    line-height: 1.1;
+    color: #000;
+}
+
+.spell-name-en {
+    font-size: 6pt;
+    font-style: italic;
+    color: #444;
+}
+
+.level-school {
+    font-size: 6.6pt;
+    font-style: italic;
+    color: #000;
+    margin-bottom: 1mm;
+}
+
+.badge {
+    background: #fff;
+    border: 0.8pt solid #000;
+    color: #000;
+    border-radius: 2mm;
+    padding: 0.2mm 1.2mm;
+    font-style: normal;
+    font-size: 5.8pt;
+    margin-left: 1mm;
+}
+
+table.meta {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.1pt;
+    margin-bottom: 1mm;
+}
+
+table.meta td {
+    padding: 0.2mm 0.6mm;
+    vertical-align: top;
+}
+
+table.meta td.k {
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+    width: 15mm;
+}
+
+.desc {
+    font-size: 6.4pt;
+    line-height: 1.25;
+    flex: 1;
+    overflow: hidden;
+}
+
+.desc p {
+    margin: 0 0 0.9mm 0;
+}
+
+.desc ul {
+    margin: 0.3mm 0 0.9mm 0;
+    padding-left: 3mm;
+}
+
+.desc table.spelltable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 5.6pt;
+    margin: 0.5mm 0;
+}
+
+.desc table.spelltable td,
+.desc table.spelltable th {
+    border: 0.5pt solid #000;
+    padding: 0.3mm 0.6mm;
+    text-align: left;
+}
+
+.material {
+    font-size: 6.1pt;
+    font-style: italic;
+    color: #000;
+    margin-top: 0.5mm;
+}
+
+.classes {
+    font-size: 6.1pt;
+    color: #000;
+    margin-top: 0.5mm;
+    border-top: 0.5pt solid #000;
+    padding-top: 0.5mm;
+}
+
+.tier-medium .desc {
+    font-size: 5.9pt;
+}
+
+.tier-small .desc {
+    font-size: 5.4pt;
+}
+
+.tier-small .spell-name {
+    font-size: 8.7pt;
+}
+
+.tier-tiny .desc {
+    font-size: 4.7pt;
+    line-height: 1.15;
+}
+
+.tier-tiny .spell-name {
+    font-size: 8.2pt;
+}
+
+.tier-tiny table.meta {
+    font-size: 5.5pt;
+}
+
+.empty-msg {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: var(--text-light);
+    padding: 40px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: var(--font-ui);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    width: min(900px, 95vw);
+    max-height: 95vh;
+    overflow: auto;
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+}
+
+.modal-grid input,
+.modal-grid select,
+.modal-grid textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.modal-grid textarea {
+    min-height: 160px;
+    resize: vertical;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+@media print {
+    body.zauber-page {
+        background: white;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .page {
+        box-shadow: none;
+        margin: 0;
+        page-break-after: always;
+    }
+
+    .empty-msg {
+        display: none;
+    }
+
+    .card-tools {
+        display: none !important;
+    }
+
+    .nav-header {
+        display: none !important;
+    }
+}
